@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Involved | Healthy Living</title>
+  <link rel="stylesheet" href="getinvolved.css">
+  <script src="getinvolved.js" defer></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="healthytips.html">Healthy Tips</a>
+    <a href="getinvolved.html" class="active" aria-current="page">Get Involved</a>
+    <a href="activities.html">Activities</a>
+    <a href="about.html">About</a>
+    <a href="improved_health_access.html">Improved Access to Healthcare</a>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-text">
+        <span class="eyebrow">MAKE A DIFFERENCE</span>
+        <h1>Get Involved</h1>
+        <h2>Small actions, big impact!</h2>
+        <p>
+          Every small act of kindness can make a difference.
+          Join our activities and initiatives to promote better health,
+          support one another and build a healthier, kinder and stronger
+          community for everyone in Singapore.
+        </p>
+        <a href="#registration" class="primary-btn">Join Our Community</a>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1200&q=85"
+          alt="Community members working together during a volunteering activity">
+      </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="registration-section" id="registration">
+      <div class="registration-heading">
+        <span class="eyebrow">YOUR ACTION MATTERS</span>
+        <h2>How Would You Like to Get Involved?</h2>
+        <p>
+          Choose how you would like to contribute.
+          Whether you join an activity or volunteer your time,
+          every contribution helps create a healthier community.
+        </p>
+      </div>
+
+      <form id="registration-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="full-name">Full Name <span>*</span></label>
+            <input
+              type="text"
+              id="full-name"
+              name="fullName"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span>*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="age-group">Age Group <span>*</span></label>
+            <select id="age-group" name="ageGroup" required>
+              <option value="" disabled selected>Select your age group</option>
+              <option value="under-13">Under 13</option>
+              <option value="13-17">13–17 years old</option>
+              <option value="18-29">18–29 years old</option>
+              <option value="30-49">30–49 years old</option>
+              <option value="50-64">50–64 years old</option>
+              <option value="65-plus">65 years and above</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="contribution-fieldset">
+          <legend>How would you like to contribute? <span>*</span></legend>
+          <p class="field-hint">Select one or more options.</p>
+
+          <label class="contribution-option">
+            <input
+              type="checkbox"
+              name="contribution"
+              value="community">
+            <span class="custom-checkbox"></span>
+            <span class="option-content">
+              <strong>Join Our Community</strong>
+              <small>
+                Be part of a supportive community that values health,
+                kindness and care.
+              </small>
+            </span>
+          </label>
+
+          <label class="contribution-option">
+            <input
+              type="checkbox"
+              name="contribution"
+              value="activities">
+            <span class="custom-checkbox"></span>
+            <span class="option-content">
+              <strong>Take Part in Activities</strong>
+              <small>
+                Join health workshops, fitness events and other fun activities.
+              </small>
+            </span>
+          </label>
+
+          <label class="contribution-option">
+            <input
+              type="checkbox"
+              name="contribution"
+              value="volunteer">
+            <span class="custom-checkbox"></span>
+            <span class="option-content">
+              <strong>Volunteer</strong>
+              <small>
+                Give back to the community through health initiatives
+                and outreach programmes.
+              </small>
+            </span>
+          </label>
+
+          <p id="contribution-error" class="error-message" role="alert"></p>
+        </fieldset>
+
+        <div class="form-group message-group">
+          <label for="message">
+            Optional Message
+            <span class="optional-label">OPTIONAL</span>
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            maxlength="1000"
+            placeholder="Share your interests, ideas or suggestions..."></textarea>
+        </div>
+
+        <p class="privacy-note">
+          This is a demonstration form. Your information will not be sent
+          to or stored on a server.
+        </p>
+
+        <button type="submit" class="submit-btn">
+          Submit Registration
+        </button>
+
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Closing Message -->
+    <section class="closing-banner">
+      <div class="closing-icon" aria-hidden="true">🌱</div>
+      <h2>Together, we can build a healthier, happier Singapore.</h2>
+      <p>
+        Every helping hand and every small action brings us closer
+        to a stronger, more caring community.
+      </p>
+      <a href="activities.html" class="closing-link">Explore Our Activities →</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Healthy Living | SDG 3: Good Health and Well-being</p>
+  </footer>
+
+</body>
+</html>
