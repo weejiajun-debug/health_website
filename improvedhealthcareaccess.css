@@ -1,0 +1,548 @@
+
+/* ==============================
+   GENERAL STYLES
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8fcf7;
+    color: #263b30;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+section {
+    width: 100%;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.25;
+}
+
+p {
+    color: #586b5e;
+}
+
+/* ==============================
+   NAVIGATION BAR
+============================== */
+
+.navbar {
+    width: calc(100% - 40px);
+    max-width: 1250px;
+    margin: 20px auto;
+    padding: 12px 18px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    background: #e5f3df;
+    border: 1px solid #d5e9cc;
+    border-radius: 50px;
+
+    box-shadow: 0 5px 18px rgba(45, 86, 52, 0.08);
+}
+
+.navbar a {
+    color: #365c3d;
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 10px 15px;
+    border-radius: 30px;
+
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.navbar a:hover {
+    background: #d0e8c6;
+    color: #204a2b;
+    transform: translateY(-1px);
+}
+
+.navbar a.active {
+    background: #36794a;
+    color: white;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.access-hero {
+    min-height: 480px;
+    margin: 25px auto 0;
+    padding: 85px 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255, 255, 255, 0.8),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(207, 235, 184, 0.7),
+            transparent 35%
+        ),
+        linear-gradient(135deg, #e9f6df, #f9fbea 55%, #d9edcf);
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.eyebrow {
+    color: #43804c;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.access-hero h1 {
+    color: #244d30;
+    font-size: clamp(38px, 6vw, 66px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+}
+
+.hero-description {
+    max-width: 680px;
+    margin: 0 auto 32px;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.hero-button {
+    display: inline-block;
+    background: #36794a;
+    color: white;
+
+    padding: 14px 28px;
+    border-radius: 35px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    box-shadow: 0 7px 18px rgba(54, 121, 74, 0.2);
+    transition: background-color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.hero-button:hover {
+    background: #285f39;
+    transform: translateY(-3px);
+}
+
+/* ==============================
+   SHARED SECTION STYLES
+============================== */
+
+.section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 85px 30px;
+}
+
+.section-heading {
+    max-width: 760px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-heading h2,
+.singapore-content h2 {
+    color: #244d30;
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 18px;
+    letter-spacing: -0.6px;
+}
+
+.section-heading > p:last-child {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 16px;
+}
+
+/* ==============================
+   INTRODUCTION CARDS
+============================== */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.info-card {
+    padding: 35px 28px;
+    background: white;
+    border: 1px solid #e4eee0;
+    border-radius: 22px;
+
+    box-shadow: 0 8px 25px rgba(43, 80, 47, 0.06);
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 30px rgba(43, 80, 47, 0.11);
+}
+
+.icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #edf7e8;
+    border-radius: 18px;
+    font-size: 28px;
+    margin-bottom: 22px;
+}
+
+.info-card h3,
+.challenge-card h3 {
+    color: #315d3a;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.info-card p,
+.challenge-card p {
+    font-size: 15px;
+}
+
+/* ==============================
+   CHALLENGES SECTION
+============================== */
+
+.challenges-section {
+    max-width: none;
+    background: #eef6e9;
+}
+
+.challenges-section .section-heading,
+.challenges-section .challenge-grid {
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.challenges-section .section-heading {
+    margin-bottom: 45px;
+}
+
+.challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.challenge-card {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #dcebd4;
+    border-radius: 20px;
+    padding: 28px 23px;
+}
+
+.challenge-card .icon {
+    background: #f5f9e9;
+}
+
+/* ==============================
+   SOLUTIONS SECTION
+============================== */
+
+.solution-list {
+    max-width: 900px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.solution-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+
+    background: white;
+    padding: 28px 30px;
+    border: 1px solid #e4eee0;
+    border-radius: 20px;
+
+    box-shadow: 0 6px 20px rgba(43, 80, 47, 0.04);
+    transition: transform 0.25s ease;
+}
+
+.solution-item:hover {
+    transform: translateX(4px);
+}
+
+.solution-number {
+    flex-shrink: 0;
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #2e6b3d;
+    background: #e6f3df;
+    border-radius: 16px;
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.solution-item h3 {
+    color: #315d3a;
+    font-size: 20px;
+    margin-bottom: 9px;
+}
+
+.solution-item p {
+    font-size: 15px;
+}
+
+/* ==============================
+   SINGAPORE SECTION
+============================== */
+
+.singapore-section {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.singapore-content .eyebrow {
+    margin-bottom: 15px;
+}
+
+.singapore-content h2 {
+    margin-bottom: 22px;
+}
+
+.singapore-content p:not(.eyebrow) {
+    margin-bottom: 16px;
+    font-size: 16px;
+}
+
+.singapore-highlight {
+    padding: 35px;
+    background: #e8f4df;
+    border: 1px solid #d7e9cc;
+    border-radius: 25px;
+}
+
+.highlight-icon {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.singapore-highlight h3 {
+    color: #2c5b36;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.singapore-highlight p {
+    font-size: 15px;
+}
+
+/* ==============================
+   CLOSING SECTION
+============================== */
+
+.closing-section {
+    padding: 80px 25px;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(255, 255, 255, 0.65),
+            transparent 25%
+        ),
+        linear-gradient(135deg, #dcefd2, #edf7e5);
+}
+
+.closing-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.closing-content h2 {
+    color: #244d30;
+    font-size: clamp(29px, 4vw, 43px);
+    margin-bottom: 22px;
+}
+
+.closing-content > p:last-child {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 16px;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.access-footer {
+    padding: 28px 20px;
+    text-align: center;
+    background: #244d30;
+}
+
+.access-footer p {
+    color: #e6f3df;
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.access-footer p:first-child {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 950px) {
+    .navbar {
+        border-radius: 25px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+        padding: 9px 12px;
+    }
+
+    .intro-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .challenge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .singapore-section {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        width: calc(100% - 24px);
+        margin: 12px auto;
+        padding: 10px;
+        gap: 5px;
+    }
+
+    .navbar a {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .access-hero {
+        min-height: 420px;
+        padding: 65px 22px;
+    }
+
+    .access-hero h1 {
+        letter-spacing: -0.8px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .section {
+        padding: 60px 20px;
+    }
+
+    .intro-grid,
+    .challenge-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-card,
+    .challenge-card {
+        padding: 27px 24px;
+    }
+
+    .solution-item {
+        padding: 23px 20px;
+        gap: 16px;
+    }
+
+    .solution-number {
+        width: 43px;
+        height: 43px;
+        font-size: 15px;
+    }
+
+    .solution-item h3 {
+        font-size: 18px;
+    }
+
+    .singapore-highlight {
+        padding: 28px 24px;
+    }
+
+    .closing-section {
+        padding: 60px 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
