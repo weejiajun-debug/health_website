@@ -1,113 +1,47 @@
+/* ========================================
+   2. NAVIGATION BAR
+======================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-:root {
-    --green: #24734d;
-    --green-dark: #18583b;
-    --green-deep: #123e2c;
-    --green-soft: #eaf6ed;
-    --text: #1e3529;
-    --muted: #627267;
-    --yellow: #fff7d9;
-}
 
-* {
-    box-sizing: border-box;
-}
 
-html {
-    scroll-behavior: smooth;
-}
 
-body {
-    margin: 0;
-    color: var(--text);
-    background: #fbfdfb;
-    font-family: "DM Sans", Arial, sans-serif;
-    line-height: 1.65;
-}
 
-a {
-    color: inherit;
-}
-
-h1, h2, h3 {
-    font-family: "Manrope", sans-serif;
-}
-
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    padding: 13px 5%;
-    background: rgba(251, 253, 251, 0.94);
-    backdrop-filter: blur(14px);
-}
-
-.navbar {
-    max-width: 1320px;
-    min-height: 64px;
-    margin: 0 auto;
-    padding: 9px 12px 9px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    border: 1px solid #dcecdf;
-    border-radius: 24px;
-    background: #edf7ee;
-    box-shadow: 0 8px 24px rgba(35, 90, 57, 0.06);
-}
-
-.brand, .footer-brand {
+.footer-brand {
     display: inline-flex;
     align-items: center;
     gap: 9px;
+
     color: var(--green-dark);
     font-family: "Manrope", sans-serif;
-    font-weight: 800;
     font-size: 18px;
+    font-weight: 800;
     text-decoration: none;
     white-space: nowrap;
 }
 
-.nav-links {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 3px;
-}
 
-.nav-links a {
-    padding: 10px 13px;
-    border-radius: 17px;
-    color: #3d5a48;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background 0.2s, color 0.2s, transform 0.2s;
-}
 
-.nav-links a:hover {
-    background: #dcefe0;
-    color: var(--green-dark);
-    transform: translateY(-1px);
-}
 
-.nav-links a.active {
-    background: var(--green);
-    color: white;
-}
 
-.menu-toggle {
-    display: none;
-}
+
+
+
+
+
+
+
+
+
+
+/* ========================================
+   3. GENERAL LAYOUT
+======================================== */
 
 .section-wrap {
-    width: min(1160px, 90%);
-    margin-left: auto;
+    width: min(var(--content-width), 90%);
     margin-right: auto;
+    margin-left: auto;
 }
 
 .eyebrow {
@@ -115,43 +49,76 @@ h1, h2, h3 {
     color: var(--green);
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
 }
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 3vw, 38px);
+    letter-spacing: -1px;
+}
+
+.section-heading p:last-child {
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* ========================================
+   4. HOMEPAGE HERO
+======================================== */
 
 .hero {
     min-height: 550px;
+
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     align-items: center;
-    gap: 55px;
-    padding-top: 66px;
+    gap: 50px;
+
+    padding-top: 65px;
     padding-bottom: 70px;
 }
 
-h1 {
-    max-width: 610px;
-    margin: 0 0 14px;
+.hero-copy {
+    min-width: 0;
+}
+
+.hero h1 {
+    max-width: 650px;
+    margin: 0 0 16px;
+
     font-size: clamp(42px, 5vw, 66px);
     line-height: 1.08;
     letter-spacing: -2.7px;
     font-weight: 800;
 }
 
-h1 span {
+.hero h1 span {
     display: block;
     color: var(--green);
 }
 
 .hero-subtitle {
     margin-bottom: 16px;
-    color: #b17a2c;
+    color: #a87527;
     font-size: 19px;
     font-weight: 700;
+    line-height: 1.5;
 }
 
 .hero-description {
     max-width: 540px;
-    margin-bottom: 26px;
+    margin-bottom: 27px;
+
     color: var(--muted);
     font-size: 15px;
     line-height: 1.9;
@@ -160,8 +127,8 @@ h1 span {
 .hero-actions {
     display: flex;
     align-items: center;
-    gap: 23px;
     flex-wrap: wrap;
+    gap: 15px;
 }
 
 .button {
@@ -169,14 +136,23 @@ h1 span {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    padding: 13px 20px;
-    border: 0;
+    gap: 10px;
+
+    padding: 13px 21px;
+    border: 1px solid transparent;
     border-radius: 15px;
+
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
     text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
 }
 
 .button:hover {
@@ -185,33 +161,53 @@ h1 span {
 }
 
 .button-primary {
-    background: var(--green);
     color: white;
+    background: var(--green);
     box-shadow: 0 7px 16px rgba(36, 115, 77, 0.17);
 }
 
+.button-primary:hover {
+    background: var(--green-dark);
+}
+
 .button-dark {
-    background: var(--green-deep);
     color: white;
+    background: var(--green-deep);
+}
+
+.button-dark:hover {
+    background: var(--green-dark);
 }
 
 .text-link {
     color: var(--green-dark);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     text-decoration: none;
 }
 
+.text-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 .hero-note {
-    margin-top: 27px;
+    margin-top: 25px;
+    margin-bottom: 0;
     color: #6a7c70;
     font-size: 12px;
     font-weight: 600;
 }
 
+/* ========================================
+   5. SDG 3 HERO ILLUSTRATION
+======================================== */
+
 .hero-visual {
-    min-height: 400px;
+    min-width: 0;
+    min-height: 410px;
     position: relative;
+
     display: grid;
     place-items: center;
 }
@@ -219,10 +215,13 @@ h1 span {
 .hero-visual::before {
     content: "";
     position: absolute;
+
     width: min(390px, 90%);
     aspect-ratio: 1;
+
     border-radius: 44% 56% 62% 38% / 46% 43% 57% 54%;
     background: #e6f4e7;
+
     transform: rotate(-8deg);
 }
 
@@ -230,27 +229,40 @@ h1 span {
     position: relative;
     width: min(300px, 78%);
     padding: 14px;
+
     border: 1px solid white;
     border-radius: 25px;
     background: white;
-    box-shadow: 0 25px 65px rgba(38, 85, 55, 0.15);
+    box-shadow: var(--shadow-large);
+
     transform: rotate(2deg);
+    transition: transform 0.3s ease;
+}
+
+.sdg-card:hover {
+    transform: rotate(0deg) translateY(-4px);
 }
 
 .sdg-logo {
     min-height: 280px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 4px;
+
     overflow: hidden;
+    padding: 18px 10px;
+
     border-radius: 17px;
-    background: #4c9f38;
     color: white;
+    background: #4c9f38;
     text-align: center;
 }
 
 .sdg-number {
+    color: white;
     font-family: "Manrope", sans-serif;
     font-size: 100px;
     font-weight: 800;
@@ -262,6 +274,7 @@ h1 span {
     width: 90%;
     height: 80px;
     margin: 0 0 2px;
+
     fill: none;
     stroke: white;
     stroke-width: 6;
@@ -270,6 +283,7 @@ h1 span {
 }
 
 .sdg-title {
+    color: white;
     font-size: 17px;
     line-height: 1.35;
     font-weight: 800;
@@ -283,17 +297,21 @@ h1 span {
 }
 
 .plus {
-    display: grid;
-    place-items: center;
     width: 35px;
     height: 35px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
     border-radius: 12px;
-    background: #e8f5e9;
     color: var(--green);
+    background: #e8f5e9;
     font-size: 24px;
 }
 
-.sdg-caption strong, .sdg-caption small {
+.sdg-caption strong,
+.sdg-caption small {
     display: block;
 }
 
@@ -308,51 +326,69 @@ h1 span {
 
 .floating-pill {
     position: absolute;
+    z-index: 2;
+
     padding: 11px 15px;
     border: 1px solid #e4eee4;
     border-radius: 16px;
-    background: white;
+
     color: #42634c;
-    box-shadow: 0 10px 28px rgba(35, 78, 49, 0.1);
+    background: white;
+    box-shadow: var(--shadow-small);
+
     font-size: 12px;
     font-weight: 700;
 }
 
 .pill-top {
     top: 55px;
-    right: -5px;
+    right: 0;
     transform: rotate(4deg);
 }
 
 .pill-bottom {
     bottom: 42px;
-    left: -7px;
+    left: 0;
     transform: rotate(-4deg);
 }
 
+/* ========================================
+   6. INTRODUCTION SECTION
+======================================== */
+
 .intro {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 23px;
+
     padding: 32px 38px;
     border: 1px solid #dcefe0;
     border-radius: 27px;
+
     background: #edf7ed;
 }
 
 .section-icon {
-    display: grid;
-    place-items: center;
     width: 64px;
     height: 64px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
     border-radius: 20px;
     background: #d8edd9;
     font-size: 28px;
 }
 
-.intro h2, .section-heading h2, .tracker h2, .closing h2 {
-    margin-bottom: 9px;
+.intro h2,
+.section-heading h2,
+.tracker h2,
+.closing h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+
     font-size: clamp(27px, 3vw, 36px);
     line-height: 1.2;
     letter-spacing: -1px;
@@ -361,6 +397,7 @@ h1 span {
 .intro p:last-child {
     max-width: 770px;
     margin-bottom: 0;
+
     color: #52695a;
     font-size: 13px;
     line-height: 1.85;
@@ -368,11 +405,14 @@ h1 span {
 
 .intro-stat {
     min-width: 110px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
+
     padding-left: 25px;
     border-left: 1px solid #d0e5d3;
+
     color: var(--green);
     text-align: center;
 }
@@ -392,82 +432,85 @@ h1 span {
     line-height: 1.4;
 }
 
+/* ========================================
+   7. WHY HEALTH MATTERS
+======================================== */
+
 .why {
-    padding-top: 91px;
+    padding-top: 90px;
     padding-bottom: 90px;
-}
-
-.section-heading {
-    max-width: 610px;
-    margin: 0 auto 34px;
-    text-align: center;
-}
-
-.section-heading p:last-child {
-    margin-bottom: 0;
-    color: var(--muted);
-    font-size: 14px;
 }
 
 .feature-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
 }
 
 .feature-card {
+    min-width: 0;
     padding: 28px 27px 25px;
+
     border: 1px solid #e8eee8;
     border-radius: 23px;
     background: white;
     box-shadow: 0 10px 30px rgba(32, 79, 52, 0.035);
-    transition: transform 0.2s, box-shadow 0.2s;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .feature-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 18px 50px rgba(32, 79, 52, 0.09);
+    border-color: #d2e6d5;
+    box-shadow: var(--shadow-medium);
 }
 
 .feature-icon {
     width: 54px;
     height: 54px;
+
     display: grid;
     place-items: center;
+
     margin-bottom: 21px;
     border-radius: 17px;
     font-size: 29px;
 }
 
 .icon-green {
-    background: #e5f5e7;
     color: #35864d;
+    background: #e5f5e7;
 }
 
 .icon-yellow {
+    color: #a96e16;
     background: #fff3cc;
-    color: #b47b20;
 }
 
 .icon-blue {
-    background: #e5f1fb;
     color: #3479a5;
+    background: #e5f1fb;
 }
 
 .feature-card h3 {
-    margin-bottom: 9px;
+    margin: 0 0 10px;
     font-size: 18px;
 }
 
 .feature-card p {
     min-height: 76px;
     margin-bottom: 18px;
+
     color: var(--muted);
     font-size: 13px;
     line-height: 1.8;
 }
 
 .card-link {
+    display: inline-block;
     color: var(--green);
     font-size: 12px;
     font-weight: 800;
@@ -476,15 +519,23 @@ h1 span {
 
 .card-link:hover {
     color: var(--green-deep);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
+
+/* ========================================
+   8. HEALTH TRACKER PREVIEW
+======================================== */
 
 .tracker {
     display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     align-items: center;
-    gap: 62px;
+    gap: 55px;
+
     padding: 52px 58px;
     overflow: hidden;
+
     border: 1px solid #f4e7b7;
     border-radius: 30px;
     background: var(--yellow);
@@ -493,6 +544,7 @@ h1 span {
 .tracker-art {
     min-height: 310px;
     position: relative;
+
     display: grid;
     place-items: center;
 }
@@ -500,8 +552,10 @@ h1 span {
 .tracker-art::before {
     content: "";
     position: absolute;
+
     width: 280px;
     height: 280px;
+
     border-radius: 50%;
     background: #ffedab;
 }
@@ -510,11 +564,18 @@ h1 span {
     position: relative;
     width: min(330px, 100%);
     padding: 21px;
+
     border: 1px solid white;
     border-radius: 23px;
     background: white;
     box-shadow: 0 20px 50px rgba(120, 94, 28, 0.13);
+
     transform: rotate(-2deg);
+    transition: transform 0.25s ease;
+}
+
+.tracker-card:hover {
+    transform: rotate(0deg) translateY(-3px);
 }
 
 .tracker-label {
@@ -529,25 +590,31 @@ h1 span {
     display: flex;
     align-items: center;
     gap: 11px;
+
     padding: 11px 0;
     border-bottom: 1px solid #f0f1e8;
 }
 
 .tracker-emoji {
-    display: grid;
-    place-items: center;
     width: 38px;
     height: 38px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
     border-radius: 13px;
     background: #fff7df;
     font-size: 18px;
 }
 
 .tracker-row div {
+    min-width: 0;
     flex: 1;
 }
 
-.tracker-row strong, .tracker-row small {
+.tracker-row strong,
+.tracker-row small {
     display: block;
 }
 
@@ -569,6 +636,7 @@ h1 span {
     height: 6px;
     margin-top: 18px;
     overflow: hidden;
+
     border-radius: 10px;
     background: #f2eddb;
 }
@@ -577,6 +645,7 @@ h1 span {
     display: block;
     width: 72%;
     height: 100%;
+
     border-radius: inherit;
     background: #83b96f;
 }
@@ -613,12 +682,18 @@ h1 span {
 .tracker-list {
     display: grid;
     gap: 8px;
+
     margin: 18px 0 24px;
     padding: 0;
+
     list-style: none;
     color: #5e6047;
     font-size: 12px;
     font-weight: 600;
+}
+
+.tracker-list li {
+    line-height: 1.7;
 }
 
 .disclaimer {
@@ -628,30 +703,51 @@ h1 span {
     line-height: 1.6;
 }
 
+/* ========================================
+   9. CLOSING CALL TO ACTION
+======================================== */
+
 .closing {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 25px;
+
     margin-top: 75px;
     margin-bottom: 75px;
     padding: 36px 42px;
+
+    border: 1px solid #dcecdf;
     border-radius: 26px;
     background: #eaf5eb;
+}
+
+.closing > div {
+    min-width: 0;
+}
+
+.closing h2 {
+    margin-bottom: 10px;
 }
 
 .closing p:last-child {
     margin-bottom: 0;
     color: var(--muted);
     font-size: 13px;
+    line-height: 1.8;
 }
 
 .closing .button {
     flex-shrink: 0;
 }
 
+/* ========================================
+   10. FOOTER
+======================================== */
+
 .footer {
-    padding: 29px 5%;
+    padding: 30px 5%;
+
     border-top: 1px solid #e7eee7;
     background: #f5faf5;
     text-align: center;
@@ -666,6 +762,7 @@ h1 span {
     margin: 9px 0 3px;
     color: #617366;
     font-size: 11px;
+    line-height: 1.8;
 }
 
 .footer > span {
@@ -673,21 +770,20 @@ h1 span {
     font-size: 10px;
 }
 
-/* Tablet */
-@media (max-width: 1100px) {
-    .navbar {
-        flex-wrap: wrap;
-        padding: 12px 16px;
-    }
+/* ========================================
+   11. TABLETS AND SMALL LAPTOPS
+======================================== */
 
-    .nav-links {
-        flex-wrap: wrap;
-    }
+@media  (max-width: 1150px) {
+    
 
-    .nav-links a {
-        padding: 9px 10px;
-        font-size: 11px;
-    }
+    
+
+    
+
+    
+
+    
 
     .hero {
         gap: 30px;
@@ -699,62 +795,49 @@ h1 span {
     }
 }
 
-/* Mobile navigation and layout */
-@media (max-width: 800px) {
-    .site-header {
-        padding: 10px 4%;
-    }
+/* ========================================
+   12. MOBILE NAVIGATION
+======================================== */
 
-    .navbar {
-        min-height: 60px;
-        border-radius: 20px;
-    }
+@media  (max-width: 1000px) {
+    
 
-    .menu-toggle {
-        display: block;
-        padding: 8px 12px;
-        border: 0;
-        border-radius: 12px;
-        background: #dcefe0;
-        color: var(--green-dark);
-        font-size: 23px;
-        cursor: pointer;
-    }
+    
 
-    .nav-links {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-        padding-top: 7px;
-    }
+    
 
-    .nav-links.is-open {
-        display: flex;
-    }
+    
 
-    .nav-links a {
-        padding: 11px 13px;
-        font-size: 13px;
-    }
+    
+
+    
 
     .hero {
+        min-height: auto;
         grid-template-columns: 1fr;
-        gap: 15px;
-        padding-top: 50px;
-        padding-bottom: 50px;
+        gap: 20px;
+
+        padding-top: 55px;
+        padding-bottom: 45px;
     }
 
     .hero-copy {
         text-align: center;
     }
 
-    .hero-description {
-        margin-left: auto;
+    .hero h1 {
+        max-width: 750px;
         margin-right: auto;
+        margin-left: auto;
     }
 
-    .hero-actions, .hero-note {
+    .hero-description {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .hero-actions,
+    .hero-note {
         justify-content: center;
     }
 
@@ -763,7 +846,7 @@ h1 span {
     }
 
     .intro {
-        grid-template-columns: auto 1fr;
+        grid-template-columns: auto minmax(0, 1fr);
         padding: 27px;
     }
 
@@ -772,7 +855,7 @@ h1 span {
     }
 
     .feature-grid {
-        gap: 13px;
+        gap: 14px;
     }
 
     .feature-card {
@@ -785,8 +868,8 @@ h1 span {
 
     .tracker {
         grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 34px 27px;
+        gap: 22px;
+        padding: 35px 28px;
     }
 
     .tracker-art {
@@ -797,28 +880,60 @@ h1 span {
         text-align: center;
     }
 
+    .tracker-copy h2 {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
     .tracker-list {
         max-width: 350px;
-        margin-left: auto;
         margin-right: auto;
+        margin-left: auto;
         text-align: left;
     }
 }
 
-/* Small phones */
-@media (max-width: 580px) {
+/* ========================================
+   13. SMALL PHONES
+======================================== */
+
+@media  (max-width: 580px) {
+    .section-wrap {
+        width: 91%;
+    }
+
+    
+
+    
+
+    
+
+    
+
+    .hero {
+        gap: 10px;
+        padding-top: 42px;
+        padding-bottom: 38px;
+    }
+
     .hero h1 {
-        font-size: 44px;
+        font-size: clamp(37px, 10vw, 46px);
         letter-spacing: -1.8px;
     }
 
     .hero-subtitle {
-        font-size: 17px;
+        font-size: 16px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        line-height: 1.85;
     }
 
     .hero-actions {
         flex-direction: column;
-        gap: 15px;
+        align-items: stretch;
+        gap: 12px;
     }
 
     .hero-actions .button {
@@ -831,6 +946,7 @@ h1 span {
 
     .sdg-card {
         width: 245px;
+        max-width: 78%;
     }
 
     .sdg-logo {
@@ -849,6 +965,11 @@ h1 span {
         font-size: 15px;
     }
 
+    .floating-pill {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+
     .pill-top {
         top: 25px;
         right: 0;
@@ -863,60 +984,162 @@ h1 span {
         grid-template-columns: 1fr;
         gap: 15px;
         padding: 24px;
+        border-radius: 22px;
     }
 
     .section-icon {
         width: 52px;
         height: 52px;
+        border-radius: 16px;
+        font-size: 24px;
+    }
+
+    .intro h2,
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .intro p:last-child {
+        font-size: 13px;
     }
 
     .why {
-        padding-top: 65px;
-        padding-bottom: 65px;
+        padding-top: 62px;
+        padding-bottom: 62px;
+    }
+
+    .section-heading {
+        margin-bottom: 27px;
+    }
+
+    .section-heading p:last-child {
+        font-size: 13px;
     }
 
     .feature-grid {
         grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .feature-card {
+        padding: 24px;
+        border-radius: 20px;
     }
 
     .feature-card p {
         min-height: 0;
     }
 
-    .feature-card {
-        padding: 24px;
+    .feature-icon {
+        margin-bottom: 16px;
     }
 
     .tracker {
+        gap: 15px;
         padding: 27px 20px;
+        border-radius: 23px;
+    }
+
+    .tracker-art {
+        min-height: 265px;
+    }
+
+    .tracker-art::before {
+        width: 230px;
+        height: 230px;
     }
 
     .tracker-card {
         width: 285px;
+        max-width: 100%;
         padding: 17px;
     }
 
-    .tracker-art::before {
-        width: 245px;
-        height: 245px;
+    .tracker-copy h2 {
+        font-size: 29px;
+    }
+
+    .tracker-lead {
+        font-size: 14px;
     }
 
     .closing {
         flex-direction: column;
-        align-items: flex-start;
-        margin-top: 55px;
-        margin-bottom: 55px;
-        padding: 29px 25px;
+        align-items: stretch;
+        gap: 18px;
+
+        margin-top: 52px;
+        margin-bottom: 52px;
+        padding: 27px 23px;
+
+        border-radius: 22px;
+    }
+
+    .closing h2 {
+        font-size: 27px;
     }
 
     .closing .button {
         width: 100%;
     }
+
+    .footer {
+        padding: 25px 6%;
+    }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+/* ========================================
+   14. EXTRA-SMALL PHONES
+======================================== */
+
+@media  (max-width: 360px) {
+    
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-visual {
+        min-height: 310px;
+    }
+
+    .sdg-card {
+        width: 220px;
+    }
+
+    .sdg-logo {
+        min-height: 215px;
+    }
+
+    .sdg-number {
+        font-size: 76px;
+    }
+
+    .floating-pill {
+        max-width: 125px;
+        font-size: 9px;
+    }
+
+    .tracker {
+        padding: 23px 15px;
+    }
+}
+
+/* ========================================
+   15. ACCESSIBILITY: REDUCED MOTION
+======================================== */
+
+@media  (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
-        transition: none !important;
+        transition-duration: 0.01ms !important;
     }
 }

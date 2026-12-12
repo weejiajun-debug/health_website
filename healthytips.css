@@ -1,5 +1,9 @@
 
-/* General styles */
+/* ========================================
+   HEALTH FOR ALL — HEALTHY TIPS
+   ======================================== */
+
+/* Theme */
 :root {
   --green: #477b55;
   --dark-green: #244b35;
@@ -10,14 +14,18 @@
   --white: #ffffff;
   --border: #dce8da;
   --shadow: 0 8px 28px rgba(44, 77, 51, 0.08);
+  --shadow-hover: 0 16px 35px rgba(44, 77, 51, 0.13);
+  --radius: 22px;
 }
 
+/* Reset */
 * {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 25px;
 }
 
 body {
@@ -25,12 +33,13 @@ body {
   font-family: "Segoe UI", Arial, sans-serif;
   background: #fbfcf8;
   color: var(--text);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 img {
   display: block;
   width: 100%;
+  height: auto;
   object-fit: cover;
 }
 
@@ -44,54 +53,72 @@ input {
   font: inherit;
 }
 
-/* Navigation bar */
-.navbar {
-  width: min(94%, 1400px);
-  margin: 20px auto 0;
-  padding: 12px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  background: var(--light-green);
-  border: 1px solid #d5e7d1;
-  border-radius: 22px;
-  box-shadow: 0 4px 16px rgba(44, 77, 51, 0.05);
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
 }
 
-.navbar a {
-  padding: 10px 15px;
-  border-radius: 14px;
-  font-size: 0.94rem;
-  font-weight: 600;
-  transition: background 0.2s ease, color 0.2s ease;
+button {
+  touch-action: manipulation;
 }
 
-.navbar a:hover {
-  background: #d5e8d0;
+::selection {
+  background: #cce5c7;
+  color: var(--dark-green);
 }
 
-.navbar a.active {
-  color: white;
-  background: var(--green);
+/* ========================================
+   NAVIGATION
+   ======================================== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #8fba97;
+  outline-offset: 4px;
 }
 
-/* Introduction */
+/* ========================================
+   HERO SECTION
+   ======================================== */
+
 .hero {
+  position: relative;
   width: min(90%, 1200px);
   margin: 65px auto 85px;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: 60px;
+  gap: clamp(30px, 5vw, 65px);
+}
+
+.hero-text {
+  min-width: 0;
 }
 
 .eyebrow {
+  display: inline-block;
   color: var(--green);
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 2px;
+  line-height: 1.5;
 }
 
 .hero h1 {
@@ -104,61 +131,98 @@ input {
 
 .hero h2 {
   margin: 15px 0;
+  color: var(--text);
   font-size: clamp(1.35rem, 2.4vw, 2rem);
-  font-weight: 500;
+  font-weight: 550;
+  line-height: 1.3;
 }
 
 .hero-text > p {
   max-width: 540px;
-  margin-bottom: 30px;
+  margin: 18px 0 30px;
   color: var(--muted);
   font-size: 1.05rem;
 }
 
 .hero-image {
+  min-width: 0;
   height: 420px;
   overflow: hidden;
+  background: var(--light-green);
   border-radius: 30px 90px 30px 30px;
   box-shadow: var(--shadow);
 }
 
 .hero-image img {
+  width: 100%;
   height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
 }
 
-/* Buttons */
+.hero-image:hover img {
+  transform: scale(1.035);
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
 .primary-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 13px 23px;
-  border: none;
+  border: 2px solid transparent;
   border-radius: 14px;
   background: var(--green);
-  color: white;
-  font-weight: 700;
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 750;
+  text-align: center;
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .primary-btn:hover {
   background: var(--dark-green);
   transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(36, 75, 53, 0.15);
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-  outline: 3px solid #92bfa0;
-  outline-offset: 3px;
+.primary-btn:active {
+  transform: translateY(0);
 }
 
-/* Section headings */
+.primary-btn:disabled,
+.reset-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ========================================
+   SECTION HEADINGS
+   ======================================== */
+
 .tips-section,
 .tracker-section {
   padding: 85px max(5%, calc((100% - 1200px) / 2));
 }
 
 .tips-section {
-  background: var(--pale-green);
+  background:
+    radial-gradient(
+      circle at 5% 5%,
+      rgba(221, 239, 214, 0.5),
+      transparent 28%
+    ),
+    var(--pale-green);
 }
 
 .section-heading {
@@ -172,13 +236,19 @@ input:focus-visible {
   color: var(--dark-green);
   font-size: clamp(2rem, 4vw, 2.8rem);
   line-height: 1.2;
+  letter-spacing: -0.7px;
 }
 
 .section-heading p {
+  max-width: 650px;
+  margin: 12px auto 0;
   color: var(--muted);
 }
 
-/* Healthy tips cards */
+/* ========================================
+   HEALTHY TIP CARDS
+   ======================================== */
+
 .tips-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -186,17 +256,22 @@ input:focus-visible {
 }
 
 .tip-card {
+  min-width: 0;
   overflow: hidden;
-  background: white;
+  background: var(--white);
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .tip-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 14px 32px rgba(44, 77, 51, 0.12);
+  border-color: #c4ddbf;
+  box-shadow: var(--shadow-hover);
 }
 
 .tip-image {
@@ -206,32 +281,35 @@ input:focus-visible {
 }
 
 .tip-image img {
+  width: 100%;
   height: 100%;
-  transition: transform 0.35s ease;
+  object-fit: cover;
+  transition: transform 0.4s ease;
 }
 
 .tip-card:hover .tip-image img {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .tip-content {
-  padding: 22px;
+  padding: 23px;
 }
 
 .tip-icon {
   display: inline-grid;
-  width: 45px;
-  height: 45px;
+  width: 46px;
+  height: 46px;
   place-items: center;
   background: var(--light-green);
   border-radius: 14px;
-  font-size: 1.4rem;
+  font-size: 1.45rem;
 }
 
 .tip-content h3 {
   margin: 14px 0 8px;
   color: var(--dark-green);
   font-size: 1.2rem;
+  line-height: 1.4;
 }
 
 .tip-content p {
@@ -240,7 +318,10 @@ input:focus-visible {
   font-size: 0.94rem;
 }
 
-/* Tracker section */
+/* ========================================
+   HEALTH TRACKER
+   ======================================== */
+
 .tracker-section {
   background: #fbfcf8;
 }
@@ -254,10 +335,11 @@ input:focus-visible {
 
 .tracker-panel,
 .result-panel {
+  min-width: 0;
   padding: 28px;
   border: 1px solid var(--border);
   border-radius: 24px;
-  background: white;
+  background: var(--white);
   box-shadow: var(--shadow);
 }
 
@@ -266,16 +348,22 @@ input:focus-visible {
   margin: 0;
   color: var(--dark-green);
   font-size: 1.5rem;
+  line-height: 1.35;
 }
 
 .panel-description {
-  margin: 5px 0 25px;
+  margin: 7px 0 25px;
   color: var(--muted);
 }
+
+/* Tracker table */
 
 .table-wrap {
   width: 100%;
   overflow-x: auto;
+  border-radius: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #b8d1b2 transparent;
 }
 
 table {
@@ -287,9 +375,10 @@ table {
 }
 
 th {
-  padding: 10px 7px;
+  padding: 11px 7px;
   color: var(--dark-green);
   font-size: 0.82rem;
+  font-weight: 750;
 }
 
 thead th {
@@ -308,63 +397,117 @@ tbody th {
   white-space: nowrap;
 }
 
+tbody tr {
+  background: #fcfdfb;
+}
+
+td {
+  padding: 3px;
+}
+
 td input {
   width: 76px;
   max-width: 100%;
-  padding: 10px 5px;
+  min-height: 42px;
+  padding: 9px 5px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: #fbfcf8;
+  color: var(--text);
   text-align: center;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+td input::placeholder {
+  color: #9aa89c;
 }
 
 td input:focus {
   border-color: var(--green);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(71, 123, 85, 0.12);
+  outline: none;
 }
+
+/* Form messages and buttons */
 
 .privacy-note {
   margin: 18px 0;
   color: var(--muted);
   font-size: 0.8rem;
+  line-height: 1.6;
 }
 
-.check-btn {
+.tracker-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.check-btn,
+.reset-btn {
   width: 100%;
+  min-height: 46px;
 }
 
 .reset-btn {
-  width: 100%;
-  margin-top: 10px;
-  padding: 10px;
+  padding: 10px 16px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: white;
+  background: var(--white);
   color: var(--dark-green);
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .reset-btn:hover {
+  border-color: #bdd5b8;
   background: var(--pale-green);
 }
 
 .form-message {
-  margin-bottom: 0;
+  min-height: 1.5em;
+  margin: 12px 0 0;
   color: #a13d32;
   font-size: 0.9rem;
 }
 
-/* Result panel */
+.form-message:empty {
+  display: none;
+}
+
+/* ========================================
+   WELLNESS RESULT PANEL
+   ======================================== */
+
 .result-panel {
-  background: linear-gradient(160deg, #f0f7ec, #ffffff 65%);
+  background:
+    radial-gradient(
+      circle at 100% 0,
+      rgba(218, 239, 209, 0.65),
+      transparent 35%
+    ),
+    linear-gradient(160deg, #f0f7ec, #ffffff 65%);
   text-align: center;
 }
 
+.result-panel > .eyebrow {
+  margin-bottom: 5px;
+}
+
 .result-panel h3 {
-  margin: 8px 0 20px;
+  margin: 8px 0 22px;
 }
 
 .score-circle {
+  --score-angle: 0deg;
+
+  position: relative;
   width: 165px;
   height: 165px;
   margin: 0 auto 20px;
@@ -373,11 +516,11 @@ td input:focus {
   border-radius: 50%;
   background: conic-gradient(
     var(--green) 0deg,
-    var(--green) var(--score-angle, 0deg),
-    #dce9d8 var(--score-angle, 0deg),
+    var(--green) var(--score-angle),
+    #dce9d8 var(--score-angle),
     #dce9d8 360deg
   );
-  position: relative;
+  transition: background 0.5s ease;
 }
 
 .score-inner {
@@ -387,8 +530,9 @@ td input:focus {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  border: 5px solid rgba(255, 255, 255, 0.9);
   border-radius: 50%;
-  background: white;
+  background: var(--white);
 }
 
 .score-inner strong {
@@ -405,8 +549,10 @@ td input:focus {
 .result-message {
   margin: 15px 0 25px;
   color: var(--dark-green);
-  font-weight: 600;
+  font-weight: 650;
 }
+
+/* Averages */
 
 .averages {
   display: grid;
@@ -421,7 +567,7 @@ td input:focus {
   padding: 13px;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
 }
 
 .average-icon {
@@ -443,19 +589,24 @@ td input:focus {
 
 .average-item strong {
   color: var(--dark-green);
+  font-size: 0.96rem;
 }
+
+/* Suggestions */
 
 .feedback-box {
   margin-top: 22px;
   padding: 18px;
+  border: 1px solid rgba(220, 232, 218, 0.8);
   border-radius: 16px;
-  background: white;
+  background: rgba(255, 255, 255, 0.85);
   text-align: left;
 }
 
 .feedback-box h4 {
   margin: 0 0 10px;
   color: var(--dark-green);
+  font-size: 1.05rem;
 }
 
 .feedback-box ul {
@@ -464,26 +615,43 @@ td input:focus {
 }
 
 .feedback-box li {
-  margin: 8px 0;
+  margin: 9px 0;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.feedback-box li::marker {
+  color: var(--green);
 }
 
 .disclaimer {
   margin: 20px 0 0;
   color: var(--muted);
   font-size: 0.76rem;
+  line-height: 1.65;
   text-align: left;
 }
 
-/* Closing section */
+/* ========================================
+   CLOSING CALL TO ACTION
+   ======================================== */
+
 .closing-section {
-  padding: 70px 20px;
-  background: var(--light-green);
+  position: relative;
+  overflow: hidden;
+  padding: 75px 20px;
+  background:
+    radial-gradient(
+      circle at 15% 100%,
+      rgba(255, 255, 255, 0.6),
+      transparent 28%
+    ),
+    var(--light-green);
   text-align: center;
 }
 
-.closing-section > span {
+.closing-icon {
+  display: inline-block;
   font-size: 2.5rem;
 }
 
@@ -491,82 +659,229 @@ td input:focus {
   margin: 10px 0;
   color: var(--dark-green);
   font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.25;
 }
 
 .closing-section p {
-  margin-bottom: 25px;
+  max-width: 580px;
+  margin: 12px auto 25px;
   color: var(--muted);
 }
 
+/* ========================================
+   FOOTER
+   ======================================== */
+
 footer {
-  padding: 22px;
+  padding: 22px 16px;
   background: var(--dark-green);
-  color: white;
+  color: var(--white);
   text-align: center;
   font-size: 0.85rem;
 }
 
-/* Responsive layout */
-@media (max-width: 950px) {
+footer p {
+  margin: 0;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* Tablets and smaller laptops */
+@media  (max-width: 1100px) {
+  
+
+  
+
+  
+
   .hero {
+    gap: 35px;
+  }
+
+  .hero-image {
+    height: 360px;
+  }
+
+  .tracker-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .result-panel {
+    max-width: none;
+  }
+}
+
+/* Tablets */
+@media  (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+    margin: 50px auto 65px;
     gap: 30px;
+  }
+
+  .hero-text {
+    max-width: 680px;
+  }
+
+  .hero-image {
+    height: 350px;
+    border-radius: 26px 65px 26px 26px;
   }
 
   .tips-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .tracker-layout {
-    grid-template-columns: 1fr;
+  .tips-section,
+  .tracker-section {
+    padding-top: 70px;
+    padding-bottom: 70px;
   }
 }
 
-@media (max-width: 650px) {
-  .navbar {
-    width: 94%;
-    gap: 4px;
-    padding: 10px;
-  }
+/* Mobile phones */
+@media  (max-width: 600px) {
+  
 
-  .navbar a {
-    padding: 8px 10px;
-    font-size: 0.82rem;
-  }
+  
+
+  
+
+  
+
+  
 
   .hero {
-    grid-template-columns: 1fr;
-    margin: 45px auto 60px;
+    width: 90%;
+    margin: 42px auto 55px;
+    gap: 25px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, 12vw, 4rem);
+    letter-spacing: -1.5px;
+  }
+
+  .hero h2 {
+    font-size: 1.35rem;
+  }
+
+  .hero-text > p {
+    font-size: 0.98rem;
   }
 
   .hero-image {
-    height: 280px;
-    border-radius: 24px 60px 24px 24px;
+    height: 260px;
+    border-radius: 22px 50px 22px 22px;
+  }
+
+  .primary-btn {
+    padding: 12px 18px;
+    font-size: 0.9rem;
   }
 
   .tips-section,
   .tracker-section {
-    padding: 60px 5%;
-  }
-
-  .tips-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .tip-image {
-    height: 220px;
-  }
-
-  .tracker-panel,
-  .result-panel {
-    padding: 18px;
+    padding: 55px 5%;
   }
 
   .section-heading {
     margin-bottom: 30px;
   }
+
+  .section-heading h2 {
+    font-size: 2rem;
+  }
+
+  .section-heading p {
+    font-size: 0.94rem;
+  }
+
+  .tips-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .tip-image {
+    height: 225px;
+  }
+
+  .tip-content {
+    padding: 20px;
+  }
+
+  .tracker-panel,
+  .result-panel {
+    padding: 20px 16px;
+    border-radius: 19px;
+  }
+
+  .tracker-panel h3,
+  .result-panel h3 {
+    font-size: 1.35rem;
+  }
+
+  .table-wrap {
+    margin-right: -2px;
+  }
+
+  table {
+    min-width: 455px;
+  }
+
+  th {
+    font-size: 0.78rem;
+  }
+
+  td input {
+    width: 68px;
+  }
+
+  .score-circle {
+    width: 150px;
+    height: 150px;
+  }
+
+  .score-inner {
+    width: 124px;
+    height: 124px;
+  }
+
+  .score-inner strong {
+    font-size: 2.15rem;
+  }
+
+  .closing-section {
+    padding: 60px 20px;
+  }
+
+  footer {
+    font-size: 0.78rem;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Very small phones */
+@media  (max-width: 360px) {
+  
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-image {
+    height: 220px;
+  }
+
+  .tracker-panel,
+  .result-panel {
+    padding: 16px 12px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media  (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
@@ -574,6 +889,9 @@ footer {
   *,
   *::before,
   *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

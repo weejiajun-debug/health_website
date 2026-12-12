@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+/* Shared typography, navigation and footer. */
+html { scroll-padding-top:100px; }
+body { font-family:"DM Sans",Arial,sans-serif; margin:0; }
+h1,h2,h3,h4 { font-family:"Manrope",Arial,sans-serif; }
+body > .site-header { position:sticky; top:0; z-index:1000; width:100%; padding:12px 4%; background:rgba(251,253,251,.96); box-shadow:none; backdrop-filter:blur(12px); }
+.site-header .navbar { width:100%; max-width:1450px; min-height:64px; margin:0 auto; padding:9px 12px 9px 20px; display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:16px; flex-wrap:nowrap; border:1px solid #dcecdf; border-radius:24px; background:#edf7ee; box-shadow:0 8px 24px rgba(35,90,57,.07); }
+.site-header .logo { display:inline-flex; width:auto; flex-shrink:0; align-items:center; color:#18583b; font-family:"Manrope",Arial,sans-serif; font-size:18px; font-weight:800; text-decoration:none; white-space:nowrap; padding:0; }
+.site-header .nav-links { display:flex; align-items:center; justify-content:flex-end; flex-wrap:nowrap; gap:3px; }
+.site-header .nav-links a { display:inline-flex; align-items:center; justify-content:center; padding:10px 12px; border-radius:14px; color:#3d5a48; font-size:12px; font-weight:700; line-height:1.4; text-align:center; text-decoration:none; white-space:nowrap; }
+.site-header .nav-links a:hover { background:#dcefe0; color:#18583b; }
+.site-header .nav-links a.active { background:#24734d; color:white; box-shadow:0 4px 10px rgba(36,115,77,.14); }
+.site-header .menu-toggle { display:none; flex-shrink:0; padding:8px 12px; border:1px solid #cde4d1; border-radius:12px; color:#18583b; background:#dcefe0; font-size:22px; line-height:1.2; cursor:pointer; }
+body > .shared-footer { margin:0; padding:34px 20px; text-align:center; background:#eaf6ed; color:#3d5a48; border-top:1px solid #dcecdf; }
+.shared-footer .footer-brand { display:inline-flex; color:#18583b; font-family:"Manrope",Arial,sans-serif; font-size:18px; font-weight:800; text-decoration:none; margin:0 0 8px; }
+body > .shared-footer p,body > .shared-footer span { display:block; margin:4px 0; color:#3d5a48; font-size:14px; line-height:1.6; }
+:focus-visible { outline:3px solid #d5a73d; outline-offset:3px; }
+@media(max-width:1000px) {
+ .site-header .navbar { flex-wrap:wrap; min-height:60px; border-radius:20px; }
+ .site-header .menu-toggle { display:inline-flex; align-items:center; justify-content:center; }
+ .site-header .nav-links { width:100%; flex-direction:column; align-items:stretch; gap:5px; padding-top:8px; }
+ .js .site-header .nav-links { display:none; }
+ .js .site-header .nav-links.is-open { display:flex; }
+ html:not(.js) .site-header .menu-toggle { display:none; }
+ .site-header .nav-links a { width:100%; justify-content:flex-start; padding:12px 14px; font-size:13px; white-space:normal; text-align:left; }
+}
+@media(max-width:580px) {
+ body > .site-header { padding:8px 3%; }
+ .site-header .navbar { padding:9px 12px; border-radius:17px; }
+ .site-header .logo { font-size:16px; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }

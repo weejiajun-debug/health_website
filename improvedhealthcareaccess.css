@@ -1,7 +1,23 @@
 
-/* ==============================
-   GENERAL STYLES
-============================== */
+/* ==========================================
+   HEALTH FOR ALL
+   IMPROVED HEALTHCARE ACCESS
+========================================== */
+
+/* COLOURS AND DEFAULTS */
+
+:root {
+    --green-dark: #245c45;
+    --green: #398568;
+    --green-light: #e5f2e8;
+    --cream: #fbfaf5;
+    --white: #ffffff;
+    --yellow: #f3d77b;
+    --text: #263b30;
+    --text-light: #64756a;
+    --border: #e1e9df;
+    --shadow: 0 8px 25px rgba(36, 92, 69, 0.09);
+}
 
 * {
     margin: 0;
@@ -11,531 +27,651 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 90px;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f8fcf7;
-    color: #263b30;
+    background: var(--cream);
+    color: var(--text);
     line-height: 1.7;
+    overflow-x: clip;
 }
 
 a {
+    color: inherit;
     text-decoration: none;
 }
 
-section {
-    width: 100%;
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+p {
+    color: var(--text-light);
+    font-size: 1rem;
 }
 
 h1,
 h2,
 h3 {
+    color: var(--green-dark);
     line-height: 1.25;
 }
 
-p {
-    color: #586b5e;
+h1 {
+    font-size: clamp(2.3rem, 5vw, 4rem);
 }
 
-/* ==============================
+h2 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+h3 {
+    font-size: 1.3rem;
+}
+
+/* ==========================================
    NAVIGATION BAR
-============================== */
+========================================== */
 
-.navbar {
-    width: calc(100% - 40px);
-    max-width: 1250px;
-    margin: 20px auto;
-    padding: 12px 18px;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
 
-    background: #e5f3df;
-    border: 1px solid #d5e9cc;
-    border-radius: 50px;
 
-    box-shadow: 0 5px 18px rgba(45, 86, 52, 0.08);
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   GENERAL SECTION LAYOUT
+========================================== */
+
+.section-container {
+    width: min(1100px, 88%);
+    margin: 0 auto;
 }
 
-.navbar a {
-    color: #365c3d;
-    font-size: 14px;
-    font-weight: 600;
-
-    padding: 10px 15px;
-    border-radius: 30px;
-
-    transition: background-color 0.25s ease,
-                color 0.25s ease,
-                transform 0.25s ease;
+.content-section {
+    padding-top: 80px;
+    padding-bottom: 80px;
 }
 
-.navbar a:hover {
-    background: #d0e8c6;
-    color: #204a2b;
-    transform: translateY(-1px);
-}
-
-.navbar a.active {
-    background: #36794a;
-    color: white;
-}
-
-/* ==============================
-   HERO SECTION
-============================== */
-
-.access-hero {
-    min-height: 480px;
-    margin: 25px auto 0;
-    padding: 85px 25px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.section-heading {
+    max-width: 720px;
+    margin: 0 auto 38px;
     text-align: center;
-
-    background:
-        radial-gradient(
-            circle at 15% 20%,
-            rgba(255, 255, 255, 0.8),
-            transparent 30%
-        ),
-        radial-gradient(
-            circle at 85% 80%,
-            rgba(207, 235, 184, 0.7),
-            transparent 35%
-        ),
-        linear-gradient(135deg, #e9f6df, #f9fbea 55%, #d9edcf);
 }
 
-.hero-content {
-    max-width: 850px;
+.section-heading h2 {
+    margin: 10px 0 15px;
+}
+
+.section-heading p {
+    max-width: 650px;
     margin: 0 auto;
 }
 
 .eyebrow {
-    color: #43804c;
-    font-size: 12px;
+    display: inline-block;
+    color: var(--green);
+    font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 2px;
     text-transform: uppercase;
-    margin-bottom: 18px;
 }
 
-.access-hero h1 {
-    color: #244d30;
-    font-size: clamp(38px, 6vw, 66px);
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    margin-bottom: 24px;
-}
+/* ==========================================
+   BUTTONS
+========================================== */
 
-.hero-description {
-    max-width: 680px;
-    margin: 0 auto 32px;
-    font-size: 18px;
-    line-height: 1.8;
-}
-
-.hero-button {
-    display: inline-block;
-    background: #36794a;
-    color: white;
-
-    padding: 14px 28px;
-    border-radius: 35px;
-
-    font-size: 15px;
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-size: 0.95rem;
     font-weight: 700;
-
-    box-shadow: 0 7px 18px rgba(54, 121, 74, 0.2);
-    transition: background-color 0.25s ease,
-                transform 0.25s ease;
+    transition: transform 0.25s ease, background 0.25s ease;
 }
 
-.hero-button:hover {
-    background: #285f39;
+.btn:hover {
     transform: translateY(-3px);
 }
 
-/* ==============================
-   SHARED SECTION STYLES
-============================== */
-
-.section {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 85px 30px;
+.btn-primary {
+    background: var(--green-dark);
+    color: var(--white);
 }
 
-.section-heading {
-    max-width: 760px;
-    margin: 0 auto 45px;
+.btn-primary:hover {
+    background: var(--green);
+}
+
+.btn-light {
+    background: var(--white);
+    color: var(--green-dark);
+}
+
+.btn-light:hover {
+    background: var(--green-light);
+}
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.hero {
+    width: min(1200px, 92%);
+    min-height: 500px;
+    margin: 35px auto 0;
+    padding: 65px 7%;
+    border-radius: 28px;
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(243, 215, 123, 0.35),
+            transparent 32%
+        ),
+        linear-gradient(135deg, #edf6eb, #f9f8ee);
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 45px;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.hero-content h1 {
+    margin: 16px 0 20px;
+}
+
+.hero-content p {
+    max-width: 580px;
+    margin-bottom: 28px;
+    font-size: 1.08rem;
+    line-height: 1.9;
+}
+
+.hero-visual {
+    min-height: 310px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-icon {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-message {
+    width: min(270px, 100%);
+    margin-top: -15px;
+    padding: 22px;
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-message span {
+    display: block;
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.hero-message strong {
+    color: var(--green-dark);
+    font-size: 1.05rem;
+}
+
+.floating-icon {
+    width: 54px;
+    height: 54px;
+    position: absolute;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+
+.icon-one {
+    top: 35px;
+    right: 5px;
+}
+
+.icon-two {
+    bottom: 40px;
+    left: 5px;
+    color: var(--green);
+}
+
+/* ==========================================
+   INTRODUCTION
+========================================== */
+
+.introduction {
+    padding-top: 85px;
+    padding-bottom: 45px;
     text-align: center;
 }
 
-.section-heading h2,
-.singapore-content h2 {
-    color: #244d30;
-    font-size: clamp(28px, 4vw, 40px);
-    margin-bottom: 18px;
-    letter-spacing: -0.6px;
+.introduction h2 {
+    margin: 12px 0 18px;
 }
 
-.section-heading > p:last-child {
-    max-width: 700px;
+.introduction p {
+    max-width: 790px;
     margin: 0 auto;
-    font-size: 16px;
+    line-height: 1.9;
 }
 
-/* ==============================
-   INTRODUCTION CARDS
-============================== */
+/* ==========================================
+   CARD GRIDS
+========================================== */
 
-.intro-grid {
+.card-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
+    gap: 24px;
+    align-items: stretch;
 }
 
 .info-card {
-    padding: 35px 28px;
-    background: white;
-    border: 1px solid #e4eee0;
-    border-radius: 22px;
-
-    box-shadow: 0 8px 25px rgba(43, 80, 47, 0.06);
-
-    transition: transform 0.25s ease,
-                box-shadow 0.25s ease;
+    min-width: 0;
+    padding: 30px 26px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .info-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 13px 30px rgba(43, 80, 47, 0.11);
+    transform: translateY(-6px);
+    border-color: #b9d7c2;
+    box-shadow: 0 14px 32px rgba(36, 92, 69, 0.13);
 }
 
-.icon {
+.card-icon {
     width: 58px;
     height: 58px;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    background: var(--green-light);
     display: flex;
     align-items: center;
     justify-content: center;
-
-    background: #edf7e8;
-    border-radius: 18px;
-    font-size: 28px;
-    margin-bottom: 22px;
+    font-size: 1.8rem;
 }
 
-.info-card h3,
-.challenge-card h3 {
-    color: #315d3a;
-    font-size: 21px;
+.info-card h3 {
     margin-bottom: 12px;
 }
 
-.info-card p,
-.challenge-card p {
-    font-size: 15px;
+.info-card p {
+    font-size: 0.95rem;
+    line-height: 1.8;
 }
 
-/* ==============================
+/* ==========================================
    CHALLENGES SECTION
-============================== */
+========================================== */
 
 .challenges-section {
-    max-width: none;
-    background: #eef6e9;
+    background: #f0f5ed;
 }
 
-.challenges-section .section-heading,
-.challenges-section .challenge-grid {
-    max-width: 1140px;
-    margin-left: auto;
-    margin-right: auto;
+.challenges-section .info-card {
+    background: var(--white);
 }
 
-.challenges-section .section-heading {
-    margin-bottom: 45px;
-}
-
-.challenge-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.challenge-card {
-    background: rgba(255, 255, 255, 0.88);
-    border: 1px solid #dcebd4;
-    border-radius: 20px;
-    padding: 28px 23px;
-}
-
-.challenge-card .icon {
-    background: #f5f9e9;
-}
-
-/* ==============================
+/* ==========================================
    SOLUTIONS SECTION
-============================== */
+========================================== */
 
-.solution-list {
-    max-width: 900px;
-    margin: 0 auto;
-
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+.solution-card {
+    border-top: 4px solid var(--green);
 }
 
-.solution-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 24px;
-
-    background: white;
-    padding: 28px 30px;
-    border: 1px solid #e4eee0;
-    border-radius: 20px;
-
-    box-shadow: 0 6px 20px rgba(43, 80, 47, 0.04);
-    transition: transform 0.25s ease;
+.solution-card .card-icon {
+    background: #f8f1d9;
 }
 
-.solution-item:hover {
-    transform: translateX(4px);
+/* ==========================================
+   SINGAPORE COMMUNITY SECTION
+========================================== */
+
+.singapore-section {
+    padding: 75px 0;
+    background: var(--green-dark);
 }
 
-.solution-number {
-    flex-shrink: 0;
-
-    width: 52px;
-    height: 52px;
-
-    display: flex;
-    justify-content: center;
+.singapore-content {
+    display: grid;
+    grid-template-columns: 180px 1fr;
     align-items: center;
+    gap: 45px;
+}
 
-    color: #2e6b3d;
-    background: #e6f3df;
-    border-radius: 16px;
+.singapore-icon {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+}
 
-    font-size: 17px;
+.singapore-text .eyebrow {
+    color: var(--yellow);
+}
+
+.singapore-text h2 {
+    margin: 12px 0 20px;
+    color: var(--white);
+}
+
+.singapore-text p {
+    margin-bottom: 14px;
+    color: #e3eee5;
+    line-height: 1.9;
+}
+
+/* ==========================================
+   HEALTH FOR ALL MESSAGE
+========================================== */
+
+.health-for-all {
+    padding-top: 75px;
+    padding-bottom: 75px;
+    text-align: center;
+}
+
+.health-for-all h2 {
+    margin: 12px 0 16px;
+}
+
+.health-for-all p {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   CALL TO ACTION
+========================================== */
+
+.cta-section {
+    width: min(1200px, 92%);
+    margin: 0 auto 55px;
+    padding: 65px 8%;
+    border-radius: 26px;
+    background:
+        radial-gradient(
+            circle at 10% 100%,
+            rgba(243, 215, 123, 0.18),
+            transparent 35%
+        ),
+        var(--green);
+    text-align: center;
+}
+
+.cta-content {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.cta-content .eyebrow {
+    color: var(--yellow);
+}
+
+.cta-content h2 {
+    margin: 13px 0 18px;
+    color: var(--white);
+}
+
+.cta-content p {
+    margin-bottom: 27px;
+    color: #f0f6f0;
+    line-height: 1.9;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.site-footer {
+    padding: 38px 5%;
+    background: #edf3e9;
+    text-align: center;
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: 5px;
+    color: var(--green-dark);
+    font-size: 1.25rem;
     font-weight: 800;
 }
 
-.solution-item h3 {
-    color: #315d3a;
-    font-size: 20px;
-    margin-bottom: 9px;
+.site-footer p {
+    font-size: 0.9rem;
 }
 
-.solution-item p {
-    font-size: 15px;
+.site-footer .copyright {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
 }
 
-/* ==============================
-   SINGAPORE SECTION
-============================== */
+/* ==========================================
+   TABLETS
+========================================== */
 
-.singapore-section {
-    display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
-    align-items: center;
-    gap: 55px;
-}
+@media  (max-width: 1000px) {
+    
 
-.singapore-content .eyebrow {
-    margin-bottom: 15px;
-}
+    
 
-.singapore-content h2 {
-    margin-bottom: 22px;
-}
+    
 
-.singapore-content p:not(.eyebrow) {
-    margin-bottom: 16px;
-    font-size: 16px;
-}
-
-.singapore-highlight {
-    padding: 35px;
-    background: #e8f4df;
-    border: 1px solid #d7e9cc;
-    border-radius: 25px;
-}
-
-.highlight-icon {
-    font-size: 42px;
-    margin-bottom: 18px;
-}
-
-.singapore-highlight h3 {
-    color: #2c5b36;
-    font-size: 24px;
-    margin-bottom: 15px;
-}
-
-.singapore-highlight p {
-    font-size: 15px;
-}
-
-/* ==============================
-   CLOSING SECTION
-============================== */
-
-.closing-section {
-    padding: 80px 25px;
-    text-align: center;
-
-    background:
-        radial-gradient(
-            circle at 90% 15%,
-            rgba(255, 255, 255, 0.65),
-            transparent 25%
-        ),
-        linear-gradient(135deg, #dcefd2, #edf7e5);
-}
-
-.closing-content {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.closing-content h2 {
-    color: #244d30;
-    font-size: clamp(29px, 4vw, 43px);
-    margin-bottom: 22px;
-}
-
-.closing-content > p:last-child {
-    max-width: 700px;
-    margin: 0 auto;
-    font-size: 16px;
-}
-
-/* ==============================
-   FOOTER
-============================== */
-
-.access-footer {
-    padding: 28px 20px;
-    text-align: center;
-    background: #244d30;
-}
-
-.access-footer p {
-    color: #e6f3df;
-    font-size: 13px;
-    margin: 4px 0;
-}
-
-.access-footer p:first-child {
-    font-size: 17px;
-    font-weight: 700;
-}
-
-/* ==============================
-   RESPONSIVE DESIGN
-============================== */
-
-@media (max-width: 950px) {
-    .navbar {
-        border-radius: 25px;
+    .hero {
+        padding: 55px 5%;
+        gap: 25px;
     }
 
-    .navbar a {
-        font-size: 13px;
-        padding: 9px 12px;
-    }
-
-    .intro-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .challenge-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .singapore-section {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-}
-
-@media (max-width: 600px) {
-    .navbar {
-        width: calc(100% - 24px);
-        margin: 12px auto;
-        padding: 10px;
-        gap: 5px;
-    }
-
-    .navbar a {
-        font-size: 12px;
-        padding: 8px 10px;
-    }
-
-    .access-hero {
-        min-height: 420px;
-        padding: 65px 22px;
-    }
-
-    .access-hero h1 {
-        letter-spacing: -0.8px;
-    }
-
-    .hero-description {
-        font-size: 16px;
-    }
-
-    .section {
-        padding: 60px 20px;
-    }
-
-    .intro-grid,
-    .challenge-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .info-card,
-    .challenge-card {
-        padding: 27px 24px;
-    }
-
-    .solution-item {
-        padding: 23px 20px;
+    .card-grid {
         gap: 16px;
     }
 
-    .solution-number {
-        width: 43px;
-        height: 43px;
-        font-size: 15px;
-    }
-
-    .solution-item h3 {
-        font-size: 18px;
-    }
-
-    .singapore-highlight {
-        padding: 28px 24px;
-    }
-
-    .closing-section {
-        padding: 60px 22px;
+    .info-card {
+        padding: 25px 20px;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* ==========================================
+   MOBILE NAVIGATION
+========================================== */
+
+@media  (max-width: 760px) {
+    
+
+    
+
+    
+
+    
+
+    
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 7%;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .hero-content {
+        margin: 0 auto;
+    }
+
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-visual {
+        min-height: 290px;
+    }
+
+    .hero-icon {
+        width: 155px;
+        height: 155px;
+        font-size: 5rem;
+    }
+
+    .introduction {
+        padding-top: 65px;
+    }
+
+    .content-section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .singapore-content {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        text-align: center;
+    }
+
+    .singapore-icon {
+        width: 125px;
+        height: 125px;
+        margin: 0 auto;
+        font-size: 4rem;
+    }
+
+    .cta-section {
+        padding: 50px 7%;
+    }
+}
+
+/* ==========================================
+   SMALL PHONES
+========================================== */
+
+@media  (max-width: 520px) {
+    .section-container {
+        width: 88%;
+    }
+
+    .hero {
+        width: 92%;
+        margin-top: 20px;
+        padding: 40px 6%;
+        border-radius: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.25rem;
+    }
+
+    .hero-content p {
+        font-size: 0.98rem;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .info-card {
+        padding: 26px;
+    }
+
+    .section-heading {
+        margin-bottom: 28px;
+    }
+
+    .singapore-section {
+        padding: 55px 0;
+    }
+
+    .health-for-all {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .cta-section {
+        width: 92%;
+        margin-bottom: 30px;
+        padding: 45px 6%;
+        border-radius: 20px;
+    }
+
+    .btn {
+        max-width: 100%;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 4px;
+}
+
+@media  (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
@@ -543,6 +679,7 @@ p {
     *,
     *::before,
     *::after {
-        transition: none !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 }

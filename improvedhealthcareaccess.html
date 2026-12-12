@@ -4,258 +4,323 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Improved Access to Healthcare | Good Health & Well-being</title>
 
-    <link rel="stylesheet" href="style.css">
+    <title>Improved Healthcare Access | Health for All</title>
+
+    <!-- Connect to the CSS file -->
     <link rel="stylesheet" href="improvedhealthaccess.css">
+    
 </head>
 
 <body>
 
     <!-- Navigation Bar -->
-    <nav class="navbar">
-        <a href="index.html">Home</a>
-        <a href="healthytips.html">Healthy Tips</a>
-        <a href="getinvolved.html">Get Involved</a>
-        <a href="activities.html">Activities</a>
-        <a href="about.html">About</a>
-        <a href="improvedhealthaccess.html" class="active">
-            Improved Access To Healthcare
-        </a>
-    </nav>
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">🌿 Health for All</a>
 
-    <!-- Hero Section -->
-    <header class="access-hero">
-        <div class="hero-content">
-            <p class="eyebrow">SDG 3: GOOD HEALTH AND WELL-BEING</p>
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                ☰
+            </button>
 
-            <h1>Healthcare for Everyone</h1>
-
-            <p class="hero-description">
-                Everyone deserves access to quality healthcare, regardless
-                of their age, background or financial situation.
-                Together, we can build a healthier and more inclusive world.
-            </p>
-
-            <a href="#solutions" class="hero-button">
-                Discover the Solutions
-            </a>
-        </div>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="healthytips.html">Healthy Tips</a>
+                <a href="getinvolved.html">Get Involved</a>
+                <a href="activities.html">Activities</a>
+                <a href="about.html">About</a>
+                <a href="improvedhealthaccess.html" class="active">
+                    Healthcare Access
+                </a>
+            </div>
+        </nav>
     </header>
 
     <main>
 
-        <!-- Introduction Section -->
-        <section class="section introduction">
-            <div class="section-heading">
-                <p class="eyebrow">WHY IT MATTERS</p>
-                <h2>Health is a Right, Not a Privilege</h2>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">HEALTHCARE FOR EVERYONE</span>
+
+                <h1>Improved Healthcare Access</h1>
+
                 <p>
-                    Access to healthcare allows people to prevent illnesses,
-                    receive treatment and enjoy a better quality of life.
-                    However, not everyone has the same opportunities to get
-                    the care they need.
+                    Everyone deserves access to affordable, quality healthcare.
+                    Together, we can create a healthier and more inclusive
+                    society where people of all ages receive the care they need.
+                </p>
+
+                <a href="#why-it-matters" class="btn btn-primary">
+                    Discover Why It Matters
+                </a>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-icon">🌿</div>
+                <div class="hero-message">
+                    <span>CARE FOR ALL</span>
+                    <strong>A healthier future starts with us.</strong>
+                </div>
+                <div class="floating-icon icon-one">💚</div>
+                <div class="floating-icon icon-two">✚</div>
+            </div>
+        </section>
+
+        <!-- Introduction -->
+        <section class="introduction section-container">
+            <span class="eyebrow">A HEALTHIER FUTURE</span>
+
+            <h2>Healthcare Is for Everyone</h2>
+
+            <p>
+                Healthcare should be accessible to everyone, regardless of age,
+                background or financial circumstances. By improving access to
+                medical services and reliable health information, we can help
+                individuals and families live healthier lives.
+            </p>
+        </section>
+
+        <!-- Benefits -->
+        <section class="content-section section-container"
+                 id="why-it-matters">
+
+            <div class="section-heading">
+                <span class="eyebrow">WHY IT MATTERS</span>
+                <h2>The Benefits of Healthcare Access</h2>
+                <p>
+                    Better healthcare access can make a positive difference
+                    to individuals, families and communities.
                 </p>
             </div>
 
-            <div class="intro-grid">
+            <div class="card-grid">
+
                 <article class="info-card">
-                    <div class="icon">🩺</div>
+                    <div class="card-icon">🩺</div>
                     <h3>Early Treatment</h3>
                     <p>
-                        Regular health checks can help identify health
-                        problems early and allow people to receive
-                        appropriate care.
+                        Regular check-ups and timely medical care can help
+                        identify health problems early and prevent them from
+                        becoming more serious.
                     </p>
                 </article>
 
                 <article class="info-card">
-                    <div class="icon">❤️</div>
-                    <h3>Better Well-being</h3>
+                    <div class="card-icon">🌱</div>
+                    <h3>Healthier Communities</h3>
                     <p>
-                        Accessible healthcare supports physical health,
-                        mental well-being and a better quality of life.
+                        When people can access healthcare, families and
+                        communities are better supported in maintaining
+                        their health and well-being.
                     </p>
                 </article>
 
                 <article class="info-card">
-                    <div class="icon">🤝</div>
+                    <div class="card-icon">🤝</div>
                     <h3>Equal Opportunities</h3>
                     <p>
                         Everyone should have a fair opportunity to receive
-                        reliable healthcare, whatever their circumstances.
+                        the medical support they need, regardless of
+                        their circumstances.
                     </p>
                 </article>
+
             </div>
         </section>
 
-        <!-- Challenges Section -->
-        <section class="section challenges-section">
+        <!-- Challenges -->
+        <section class="content-section challenges-section">
+            <div class="section-container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">THE CHALLENGES</span>
+                    <h2>What Makes Healthcare Difficult to Access?</h2>
+                    <p>
+                        Some people face barriers that prevent them from
+                        receiving the healthcare they need.
+                    </p>
+                </div>
+
+                <div class="card-grid">
+
+                    <article class="info-card">
+                        <div class="card-icon">💰</div>
+                        <h3>Medical Costs</h3>
+                        <p>
+                            Medical expenses can place financial pressure
+                            on individuals and families, making treatment
+                            harder to afford.
+                        </p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="card-icon">🚍</div>
+                        <h3>Limited Access</h3>
+                        <p>
+                            Long travel distances, mobility difficulties
+                            or limited nearby services can make medical
+                            visits more challenging.
+                        </p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="card-icon">📚</div>
+                        <h3>Health Awareness</h3>
+                        <p>
+                            A lack of reliable health information may make
+                            it harder for people to understand their
+                            health needs and available support.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions -->
+        <section class="content-section section-container">
+
             <div class="section-heading">
-                <p class="eyebrow">UNDERSTANDING THE PROBLEM</p>
-                <h2>What Makes Healthcare Difficult to Access?</h2>
+                <span class="eyebrow">POSSIBLE SOLUTIONS</span>
+                <h2>How Can We Make a Difference?</h2>
                 <p>
-                    People may face different barriers when trying to receive
-                    medical care and support.
+                    Improving healthcare access starts with awareness,
+                    support and action.
                 </p>
             </div>
 
-            <div class="challenge-grid">
-                <article class="challenge-card">
-                    <div class="icon">💰</div>
-                    <h3>High Medical Costs</h3>
+            <div class="card-grid">
+
+                <article class="info-card solution-card">
+                    <div class="card-icon">💚</div>
+                    <h3>Affordable Care</h3>
                     <p>
-                        Medical appointments, medicine and treatment can
-                        be expensive for some individuals and families.
+                        Promote awareness of healthcare subsidies,
+                        assistance schemes and affordable medical services.
                     </p>
                 </article>
 
-                <article class="challenge-card">
-                    <div class="icon">📍</div>
-                    <h3>Distance and Transport</h3>
+                <article class="info-card solution-card">
+                    <div class="card-icon">📖</div>
+                    <h3>Health Education</h3>
                     <p>
-                        People living far from healthcare facilities may
-                        find it difficult to attend appointments.
+                        Share trustworthy information about disease
+                        prevention, healthy habits and regular check-ups.
                     </p>
                 </article>
 
-                <article class="challenge-card">
-                    <div class="icon">📚</div>
-                    <h3>Lack of Information</h3>
+                <article class="info-card solution-card">
+                    <div class="card-icon">🏡</div>
+                    <h3>Community Support</h3>
                     <p>
-                        Some people may not know where to find reliable
-                        health information or available medical support.
+                        Encourage community initiatives that spread
+                        awareness and help people find suitable services.
                     </p>
-                </article>
-
-                <article class="challenge-card">
-                    <div class="icon">👵</div>
-                    <h3>Different Care Needs</h3>
-                    <p>
-                        Children, older adults and people with disabilities
-                        may require additional support to access healthcare.
-                    </p>
-                </article>
-            </div>
-        </section>
-
-        <!-- Solutions Section -->
-        <section class="section solutions-section" id="solutions">
-            <div class="section-heading">
-                <p class="eyebrow">MAKING A DIFFERENCE</p>
-                <h2>How Can We Improve Healthcare Access?</h2>
-                <p>
-                    Governments, healthcare providers and communities can
-                    work together to make healthcare more accessible.
-                </p>
-            </div>
-
-            <div class="solution-list">
-
-                <article class="solution-item">
-                    <div class="solution-number">01</div>
-                    <div>
-                        <h3>Make Healthcare More Affordable</h3>
-                        <p>
-                            Provide financial assistance and affordable
-                            medical services so that people can receive
-                            necessary treatment without excessive financial
-                            stress.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="solution-item">
-                    <div class="solution-number">02</div>
-                    <div>
-                        <h3>Bring Healthcare Closer to Communities</h3>
-                        <p>
-                            Improve access to nearby clinics, community
-                            health screenings and transport options for
-                            people who need extra assistance.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="solution-item">
-                    <div class="solution-number">03</div>
-                    <div>
-                        <h3>Share Reliable Health Information</h3>
-                        <p>
-                            Provide clear health education through schools,
-                            community programmes and trusted healthcare
-                            websites.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="solution-item">
-                    <div class="solution-number">04</div>
-                    <div>
-                        <h3>Support People of All Ages</h3>
-                        <p>
-                            Create welcoming healthcare services that
-                            consider the needs of children, adults, older
-                            adults and people with disabilities.
-                        </p>
-                    </div>
                 </article>
 
             </div>
         </section>
 
-        <!-- Singapore Section -->
-        <section class="section singapore-section">
-            <div class="singapore-content">
-                <p class="eyebrow">OUR COMMUNITY</p>
-                <h2>Improving Healthcare Access in Singapore</h2>
+        <!-- Singapore Healthcare -->
+        <section class="singapore-section">
+            <div class="section-container singapore-content">
 
-                <p>
-                    Singapore provides healthcare services through public
-                    hospitals, polyclinics, community health programmes and
-                    financial assistance schemes. These services can help
-                    people receive medical care and manage healthcare costs.
-                </p>
+                <div class="singapore-icon" aria-hidden="true">
+                    🏥
+                </div>
 
-                <p>
-                    We can also play our part by learning about available
-                    health services, sharing reliable information and
-                    encouraging people to seek medical help when needed.
-                </p>
-            </div>
+                <div class="singapore-text">
+                    <span class="eyebrow">OUR COMMUNITY</span>
+                    <h2>Building a Healthier Singapore</h2>
 
-            <div class="singapore-highlight">
-                <div class="highlight-icon">🌿</div>
-                <h3>A Healthier Community Starts With Us</h3>
-                <p>
-                    Small steps towards awareness, inclusion and support
-                    can help create a healthier society for everyone.
-                </p>
+                    <p>
+                        Singapore has public hospitals, polyclinics and
+                        community healthcare services that support
+                        people's health needs.
+                    </p>
+
+                    <p>
+                        By learning about available services, practising
+                        healthy habits and supporting one another, we can
+                        contribute to a healthier community for everyone.
+                    </p>
+                </div>
+
             </div>
         </section>
 
-        <!-- Closing Section -->
-        <section class="closing-section">
-            <div class="closing-content">
-                <p class="eyebrow">SMALL STEPS. BRIGHTER DAYS.</p>
-                <h2>Healthcare for All, A Healthier Future</h2>
+        <!-- Final Message -->
+        <section class="health-for-all section-container">
+            <span class="eyebrow">HEALTH FOR ALL</span>
+            <h2>A Healthier Future for Everyone</h2>
+            <p>
+                A healthier future begins when everyone has the opportunity
+                to receive the care and support they need.
+            </p>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <span class="eyebrow">SMALL STEPS. BRIGHTER DAYS.</span>
+
+                <h2>Be Part of a Healthier Future</h2>
 
                 <p>
-                    Everyone deserves the chance to live a healthy and
-                    fulfilling life. By promoting awareness, supporting
-                    one another and improving access to healthcare, we
-                    can move towards a healthier future for all.
+                    Learn about health, encourage positive habits and
+                    participate in activities that support your community.
+                    Every small action can make a difference.
                 </p>
+
+                <a href="getinvolved.html" class="btn btn-light">
+                    Get Involved →
+                </a>
             </div>
         </section>
 
     </main>
 
     <!-- Footer -->
-    <footer class="access-footer">
+    <footer class="site-footer">
+        <a href="index.html" class="footer-logo">🌿 Health for All</a>
+
         <p>Small steps. Brighter days.</p>
-        <p>Supporting SDG 3: Good Health and Well-being</p>
+
+        <p class="copyright">
+            © 2026 Health for All. Promoting healthier lives for everyone.
+        </p>
     </footer>
+
+    <!-- Mobile Navigation -->
+    <script>
+        const menuToggle = document.getElementById("menu-toggle");
+        const navLinks = document.getElementById("nav-links");
+
+        menuToggle.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("is-open");
+
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("is-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"  
+                );
+            });
+        });
+    </script>
 
 </body>
 </html>
